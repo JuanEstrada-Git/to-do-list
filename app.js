@@ -4,23 +4,36 @@ const taskList = document.getElementById('task-list');
 
 let tasks = [];
 
-// Function to render tasks
 function renderTasks() {
-    taskList.innerHTML = '';
+    taskList.innerHTML = '';  // Clear the list first
     tasks.forEach((task, index) => {
         const li = document.createElement('li');
         li.textContent = task;
+
+        // Create Delete Button
         const deleteButton = document.createElement('button');
         deleteButton.textContent = 'Delete';
         deleteButton.onclick = () => {
-            console.log(`Deleting task: ${task}`);  // Log the task being deleted
-            tasks.splice(index, 1);
-            renderTasks();
+            tasks.splice(index, 1);  // Remove task from the array
+            renderTasks();  // Re-render the list
         };
+
+        // Create Edit Button
+        const editButton = document.createElement('button');
+        editButton.textContent = 'Edit';
+        editButton.onclick = () => {
+            const newTask = prompt('Edit your task:', task);
+            if (newTask && newTask !== task) {
+                tasks[index] = newTask;  // Update the task in the array
+                renderTasks();  // Re-render the list
+            }
+        };
+
+        // Append the buttons to the list item
+        li.appendChild(editButton);
         li.appendChild(deleteButton);
         taskList.appendChild(li);
     });
-    console.log('Tasks rendered:', tasks);  // Log the current tasks
 }
 
 // Function to add a new task
